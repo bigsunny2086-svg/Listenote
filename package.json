@@ -1,6 +1,7 @@
 {
   "name": "listenote",
   "private": true,
+  "license": "SEE LICENSE IN LICENSE",
   "type": "module",
   "description": "A self-hosted listening practice app for learners of English.",
   "engines": { "node": ">=22" },

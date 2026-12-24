@@ -2,6 +2,8 @@
 
 Listenote is a self-hosted app for practicing English with your own recordings. Select a line in a transcript to play it again, slow it down, and save unfamiliar words with simple English definitions. Each learner can return to their own notes, bookmarks, and playback position.
 
+**Free for personal learning.** Commercial use requires prior written permission. [Read the license](LICENSE) or [request commercial permission](#commercial-use).
+
 ## Screenshots
 
 In this sample lesson, the player repeats the highlighted sentence. Select **came into view** to see its meaning and a tip on how the words sound together.
@@ -84,3 +86,13 @@ python3 build-skill.py
 The smoke test creates an isolated temporary server and checks the login flow, languages, personal libraries, uploads, and sharing permissions. The Python script rebuilds the downloadable Skill from the files in `skills/listenote/`.
 
 The repository excludes recordings, personal libraries, account credentials, local speech models, and machine-specific connection details.
+
+## License
+
+Listenote is source-available under the [Listenote Personal Learning License](LICENSE). You can study, run, self-host and modify the app and the Skill for your own noncommercial learning. Keep the license and copyright notices with your copies.
+
+### Commercial use
+
+Get written permission before using Listenote commercially, including in paid courses, hosted services supported by fees or ads, or commercial products.
+
+[Request a commercial license](https://github.com/bigsunny2086-svg/Listenote/issues/new?title=Commercial%20license%20request) with a brief description of your intended use. GitHub issues are public, so leave out confidential details. Wait for written approval before starting commercial use.

@@ -1,0 +1,43 @@
+Listenote Personal Learning License
+Version 1.0
+
+Copyright (c) 2026 The Listenote authors
+
+Scope
+
+This license covers the original Listenote code, documentation, screenshots
+and lesson preparation Skill in this repository, including the downloadable
+Skill package. Third-party materials keep their own licenses. This license
+does not grant rights to recordings or other materials that users import.
+
+Personal learning
+
+You may download, copy, study, run, self-host and modify Listenote free of
+charge for your own noncommercial learning. Keep this license and the
+copyright notices with your copies, including modified copies.
+
+Commercial use
+
+You must obtain separate written permission from the relevant copyright
+holders before using Listenote or a modified version for commercial purposes.
+This includes selling copies, offering paid or ad-supported hosting, using
+Listenote in paid courses, and integrating it into a commercial product or
+service. Commercial use can occur even if end users pay nothing.
+
+To request permission, open an issue titled "Commercial license request" at
+https://github.com/bigsunny2086-svg/Listenote/issues and briefly describe the
+intended use. Issues are public. Leave out confidential information.
+Submitting a request does not grant permission.
+
+Other rights
+
+All rights outside this grant are reserved. Redistribution and sublicensing
+require separate permission except where applicable law or the GitHub Terms
+of Service allow them. This license preserves the right to view and fork
+the public repository on GitHub under those terms.
+
+Warranty and liability
+
+Listenote is provided as is, without warranties of any kind. To the extent
+permitted by law, the authors and copyright holders are not liable for
+damages arising from the use of Listenote or the inability to use it.
