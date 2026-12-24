@@ -1,0 +1,4 @@
+interface:
+  display_name: "Listenote English Lessons"
+  short_description: "Turn videos into English-only lessons for Listenote"
+  default_prompt: "Use $listenote to create English-only listening lessons from these recordings, with short English chapter titles, listening tips, and simple definitions."
