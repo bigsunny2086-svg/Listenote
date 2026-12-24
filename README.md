@@ -2,6 +2,20 @@
 
 Listenote is a self-hosted app for practicing English with your own recordings. Select a line in a transcript to play it again, slow it down, and save unfamiliar words with simple English definitions. Each learner can return to their own notes, bookmarks, and playback position.
 
+## Screenshots
+
+In this sample lesson, the player repeats the highlighted sentence. Select **came into view** to see its meaning and a tip on how the words sound together.
+
+[![Listenote playing The Last Train Through the Alps with a timed transcript and a vocabulary tip](screenshots/study.png)](screenshots/study.png)
+
+| Vocabulary in context | Dictation feedback |
+| --- | --- |
+| [![The Words tab pairs phrases with simple English definitions and timestamps](screenshots/vocabulary.png)](screenshots/vocabulary.png) | [![Audio-only dictation highlights the missed word “tiny” in the transcript](screenshots/dictation.png)](screenshots/dictation.png) |
+
+| Personal library | Sharing controls |
+| --- | --- |
+| [![Three lessons with individual progress bars in a learner's library](screenshots/library.png)](screenshots/library.png) | [![An administrator can preview lessons and choose which ones to share with everyone](screenshots/sharing.png)](screenshots/sharing.png) |
+
 ## Run locally
 
 Use **Node.js 22 or later**. The web app uses built-in Node.js modules and runs directly from source.
