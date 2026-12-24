@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#007F72">
+<title>Listenote · English Listening</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/account.css">
+<link rel="stylesheet" href="/language.css">
+<link rel="stylesheet" href="/manage.css">
+<script type="module" src="/session.mjs"></script>
+</head>
+<body>
+<div id="boot" role="status">Opening Listenote…</div>
+<section id="access" hidden>
+ <div class="entry">
+  <div class="intro">
+   <div class="introHeader"><div class="brand"><img src="/logo.svg" alt="">Listenote</div><label class="langPicker"></label></div>
+   <img class="phones" src="/headphones.svg" alt="">
+   <div class="introText"><h2>Listen, one line at a time</h2><p>Replay a line, save new phrases and pick up where you left off.</p></div>
+  </div>
+  <div class="gate">
+   <div id="gate"></div>
+   <aside class="skillBox" aria-label="Listenote Skill">
+    <div class="skillRow">
+     <a class="skillDownload" href="/downloads/Listenote-Skill.zip" download="Listenote-Skill.zip">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+      Download Listenote Skill
+     </a>
+     <button type="button" id="skillHelp" aria-haspopup="dialog" aria-controls="skillGuide">Setup guide</button>
+    </div>
+    <p>Turn English videos into listening lessons with Codex.</p>
+   </aside>
+  </div>
+ </div>
+</section>
+<dialog id="skillGuide" aria-labelledby="skillTitle">
+ <form method="dialog">
+  <div class="dialogtop"><h2 id="skillTitle">Install Listenote Skill</h2><button class="icon" aria-label="Close" autofocus><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+  <div class="body">
+   <ol>
+    <li><b>Download and unzip</b><p>Unzip Listenote-Skill.zip and place the listenote folder in your personal skills directory. Skip this step if it’s already installed.</p>
+     <div class="skillPaths" dir="ltr"><span>Windows</span><code>%USERPROFILE%\.codex\skills\</code><span>macOS / Linux</span><code>~/.codex/skills/</code></div>
+    </li>
+    <li><b>Create a lesson in Codex</b><p>Start a chat, attach one or more English videos and enter this prompt.</p>
+     <code class="skillExample" dir="ltr">$listenote Turn these videos into English-only listening lessons.</code>
+    </li>
+    <li><b>Import lessons</b><p>Sign in to Listenote and choose Import. Select the .listenote.zip files without unzipping them.</p></li>
+   </ol>
+   <small>Creating lessons requires Node.js 22 or later and FFprobe. Use FFmpeg for conversion. Local transcription also needs faster-whisper and a model.</small>
+  </div>
+  <div class="dialogbottom"><button class="light">Close</button><a class="skillAction" href="/downloads/Listenote-Skill.zip" download="Listenote-Skill.zip">Download skill ZIP</a></div>
+ </form>
+</dialog>
+<div id="workspace" hidden>
+<header class="top"><div class="bar">
+<a href="#study" class="brand"><img src="/logo.svg" alt="">Listenote</a>
+<nav><a href="#study" data-key="study"><i data-i="headphones"></i>Study</a><a href="#library" data-key="library"><i data-i="library"></i>Library</a><a href="#saved" data-key="saved"><i data-i="bookmark"></i>Saved</a></nav>
+<div class="end"><label class="langPicker"></label><button class="icon" id="help" aria-label="Help and keyboard shortcuts" title="Help and keyboard shortcuts"><i data-i="help"></i></button><button id="add" aria-label="Import" class="primary"><i data-i="plus"></i>Import</button><button id="account" aria-haspopup="true"><span class="avatar" id="avatar"></span><span id="accountName" dir="auto"></span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></button></div>
+</div></header>
+<main>
+<div id="study" hidden>
+<div class="title"><div class="subject"><h1 id="title" lang="en" dir="auto"></h1><div class="meta" id="meta"></div></div><div class="actions"><button class="light" id="edit" aria-label="Edit lesson"><i data-i="edit"></i>Edit lesson</button><button class="icon light" id="more" aria-label="More actions" title="More actions"><i data-i="more"></i></button></div></div>
+<div id="notice" hidden></div>
+<div class="columns">
+<div class="left">
+<section class="player card">
+<div class="screen" id="screen">
+<img id="backdrop" alt="">
+<video id="media" playsinline preload="metadata" aria-label="Original video"></video>
+<div id="cover" hidden><div class="waves"></div><span id="coverTitle"></span></div>
+<button id="onvideo" aria-label="Play or pause"><i data-i="play"></i></button>
+<button id="expand" title="Full screen" aria-label="Full screen"><i data-i="expand"></i></button>
+</div>
+<div class="controls">
+<div class="timeline"><span id="elapsed">00:00</span><input type="range" id="seek" min="0" max="100" value="0" step=".01" aria-label="Playback position"><span id="duration">00:00</span></div>
+<div class="transport">
+<button id="speed" class="speed" aria-label="Playback speed" title="Playback speed">1.0×</button>
+<div class="central"><button class="icon" id="prev" title="Previous segment (←)" aria-label="Previous"><i data-i="prev"></i></button><button class="play" id="play" aria-label="Play" title="Play / Pause (Space)"><i data-i="play"></i></button><button class="icon" id="next" title="Next segment (→)" aria-label="Next"><i data-i="next"></i></button></div>
+<button class="icon" id="mute" title="Mute" aria-label="Toggle mute"><i data-i="volume"></i></button>
+</div>
+<div class="modes" id="modes"><button data-mode="all"><i data-i="list"></i>Continuous</button><button data-mode="loop"><i data-i="loop"></i>Repeat one</button><button data-mode="once"><i data-i="pause"></i>Pause after</button></div>
+</div>
+</section>
+<section id="focus" class="card focus"></section>
+</div>
+<section class="card reader">
+<div class="switch"><div id="tabs"><button data-tab="text">Transcript<span id="nLines"></span></button><button data-tab="words">Words<span id="nWords"></span></button><button data-tab="dict">Dictation</button><button data-tab="notes">Notes</button></div>
+<button id="hide" class="plain"><i data-i="eye"></i>Audio only</button></div>
+<div id="tools" hidden></div>
+<div id="readerBody" tabindex="0"></div>
+<div id="foot"><button class="plain" id="locate"><i data-i="locate"></i>Current line</button><span id="count"></span><button id="follow" class="plain"><span class="toggle"></span>Auto-scroll</button></div>
+</section>
+</div>
+</div>
+<div id="browse" hidden></div>
+<p id="loading" role="status">Loading your library…</p>
+</main>
+<dialog id="modal"></dialog>
+<div id="popup" hidden></div>
+<div id="toast" role="status" hidden></div>
+</div>
+</body></html>
